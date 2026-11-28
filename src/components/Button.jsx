@@ -4,11 +4,11 @@
 import { Loader2 } from 'lucide-react';
 
 const variants = {
-  primary:   'bg-blue-600 text-white hover:bg-blue-700 shadow-sm',
-  secondary: 'bg-slate-100 text-slate-700 hover:bg-slate-200',
-  danger:    'bg-red-600 text-white hover:bg-red-700 shadow-sm',
-  outline:   'border border-blue-600 text-blue-600 hover:bg-blue-50',
-  ghost:     'text-slate-600 hover:bg-slate-100',
+  primary:   'bg-gradient-to-r from-violet-600 to-purple-600 text-white hover:from-violet-700 hover:to-purple-700 shadow-md hover:shadow-lg hover:shadow-violet-200',
+  secondary: 'bg-violet-50 text-violet-700 hover:bg-violet-100 border border-violet-200',
+  danger:    'bg-gradient-to-r from-red-500 to-rose-500 text-white hover:from-red-600 hover:to-rose-600 shadow-sm hover:shadow-md',
+  outline:   'border-2 border-violet-500 text-violet-600 hover:bg-violet-50',
+  ghost:     'text-violet-600 hover:bg-violet-50',
 };
 
 const sizes = {
@@ -30,9 +30,10 @@ const Button = ({
     disabled={disabled || loading}
     className={`
       inline-flex items-center justify-center gap-2
-      font-medium rounded-lg transition-all duration-200
-      focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
+      font-semibold rounded-xl transition-all duration-200
+      focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2
       disabled:opacity-60 disabled:cursor-not-allowed
+      hover:scale-[1.02] active:scale-[0.98]
       ${variants[variant]}
       ${sizes[size]}
       ${className}
