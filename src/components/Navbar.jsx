@@ -4,7 +4,7 @@
  */
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Vote, Menu, X, LogOut, User, LayoutDashboard, BarChart2, Shield } from 'lucide-react';
+import { Vote, Menu, X, LogOut, User, LayoutDashboard, BarChart2, Shield, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const Navbar = () => {
@@ -48,6 +48,9 @@ const Navbar = () => {
             {!token && (
               <>
                 <Link to="/" className={navLinkClass('/')}>Home</Link>
+                <Link to="/candidates" className={navLinkClass('/candidates')}>
+                  <Users className="w-4 h-4" /> Candidates
+                </Link>
                 <Link to="/login" className={navLinkClass('/login')}>Login</Link>
                 <Link to="/signup" className="ml-2 inline-flex items-center gap-1.5 px-5 py-2 bg-gradient-to-r from-violet-600 to-purple-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-violet-200 hover:scale-105 transition-all duration-200 shadow-sm">
                   Sign Up
@@ -60,6 +63,9 @@ const Navbar = () => {
                 <Link to="/dashboard" className={navLinkClass('/dashboard')}>
                   <LayoutDashboard className="w-4 h-4" /> Dashboard
                 </Link>
+                <Link to="/candidates" className={navLinkClass('/candidates')}>
+                  <Users className="w-4 h-4" /> Candidates
+                </Link>
                 <Link to="/results" className={navLinkClass('/results')}>
                   <BarChart2 className="w-4 h-4" /> Results
                 </Link>
@@ -70,6 +76,9 @@ const Navbar = () => {
               <>
                 <Link to="/admin" className={navLinkClass('/admin')}>
                   <Shield className="w-4 h-4" /> Admin
+                </Link>
+                <Link to="/candidates" className={navLinkClass('/candidates')}>
+                  <Users className="w-4 h-4" /> Candidates
                 </Link>
                 <Link to="/results" className={navLinkClass('/results')}>
                   <BarChart2 className="w-4 h-4" /> Results
@@ -114,6 +123,7 @@ const Navbar = () => {
           {!token && (
             <>
               <Link to="/" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-xl text-gray-700 hover:bg-violet-50 font-medium">Home</Link>
+              <Link to="/candidates" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-xl text-gray-700 hover:bg-violet-50 font-medium">Candidates</Link>
               <Link to="/login" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-xl text-gray-700 hover:bg-violet-50 font-medium">Login</Link>
               <Link to="/signup" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold text-center mt-2">Sign Up</Link>
             </>
@@ -121,12 +131,14 @@ const Navbar = () => {
           {token && user?.role === 'voter' && (
             <>
               <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-xl text-gray-700 hover:bg-violet-50 font-medium">Dashboard</Link>
+              <Link to="/candidates" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-xl text-gray-700 hover:bg-violet-50 font-medium">Candidates</Link>
               <Link to="/results" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-xl text-gray-700 hover:bg-violet-50 font-medium">Results</Link>
             </>
           )}
           {token && user?.role === 'admin' && (
             <>
               <Link to="/admin" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-xl text-gray-700 hover:bg-violet-50 font-medium">Admin</Link>
+              <Link to="/candidates" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-xl text-gray-700 hover:bg-violet-50 font-medium">Candidates</Link>
               <Link to="/results" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-xl text-gray-700 hover:bg-violet-50 font-medium">Results</Link>
             </>
           )}

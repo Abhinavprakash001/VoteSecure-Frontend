@@ -32,6 +32,7 @@ const Footer = () => (
           <h4 className="text-white font-semibold mb-5">Quick Links</h4>
           <ul className="space-y-3 text-sm">
             <li><Link to="/" className="hover:text-white transition-colors hover:translate-x-1 inline-block">Home</Link></li>
+            <li><Link to="/candidates" className="hover:text-white transition-colors hover:translate-x-1 inline-block">Candidates</Link></li>
             <li><Link to="/login" className="hover:text-white transition-colors hover:translate-x-1 inline-block">Login</Link></li>
             <li><Link to="/signup" className="hover:text-white transition-colors hover:translate-x-1 inline-block">Register</Link></li>
             <li><Link to="/results" className="hover:text-white transition-colors hover:translate-x-1 inline-block">Results</Link></li>

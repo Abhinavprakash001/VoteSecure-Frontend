@@ -1,6 +1,6 @@
 /**
  * AppRoutes – centralized route definitions.
- * Public:    /  /login  /signup
+ * Public:    /  /candidates  /login  /signup
  * Protected: /dashboard (voter), /results (any auth), /admin (admin only)
  */
 import { Routes, Route, Navigate } from 'react-router-dom';
@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import ProtectedRoute from '../components/ProtectedRoute';
 
 import Home          from '../pages/Home';
+import Candidates    from '../pages/Candidates';
 import Login         from '../pages/Login';
 import Signup        from '../pages/Signup';
 import Dashboard     from '../pages/Dashboard';
@@ -22,6 +23,7 @@ const AppRoutes = () => {
     <Routes>
       {/* Public */}
       <Route path="/" element={<Home />} />
+      <Route path="/candidates" element={<Candidates />} />
       <Route
         path="/login"
         element={

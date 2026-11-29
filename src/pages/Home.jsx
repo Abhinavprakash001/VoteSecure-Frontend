@@ -1,10 +1,16 @@
 /**
  * Home page – landing page for VoteSecure.
  */
+import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Vote, Shield, Eye, Users, ChevronRight, CheckCircle2, Lock, BarChart2, Sparkles, ArrowRight, Star } from 'lucide-react';
+import { Vote, Shield, Eye, Users, ChevronRight, CheckCircle2, Lock, BarChart2, Sparkles, ArrowRight, Star, AlertCircle, RefreshCw } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import CandidateCard from '../components/CandidateCard';
+import CandidateProfileModal from '../components/CandidateProfileModal';
+import LoadingSpinner from '../components/LoadingSpinner';
+import EmptyState from '../components/EmptyState';
+import { getCandidates } from '../services/candidateService';
 import votingHero from '../assets/voting-hero.jpg';
 
 const steps = [
@@ -85,7 +91,50 @@ const stats = [
   { label: 'Elections Held', value: '50+' },
 ];
 
-const Home = () => (
+const Home = () => {
+  const [candidates, setCandidates] = useState([]);
+  const [loadingCandidates, setLoadingCandidates] = useState(true);
+  const [candidatesError, setCandidatesError] = useState('');
+  const [selectedCandidate, setSelectedCandidate] = useState(null);
+
+  const fetchCandidates = useCallback(async () => {
+    setLoadingCandidates(true);
+    setCandidatesError('');
+    try {
+      const data = await getCandidates();
+      setCandidates(Array.isArray(data) ? data : []);
+    } catch {
+      setCandidatesError('Unable to load candidates right now.');
+    } finally {
+      setLoadingCandidates(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const data = await getCandidates();
+        if (!cancelled) {
+          setCandidates(Array.isArray(data) ? data : []);
+          setCandidatesError('');
+        }
+      } catch {
+        if (!cancelled) {
+          setCandidatesError('Unable to load candidates right now.');
+        }
+      } finally {
+        if (!cancelled) {
+          setLoadingCandidates(false);
+        }
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  const previewCandidates = candidates.slice(0, 4);
+
+  return (
   <div className="min-h-screen flex flex-col bg-white">
     <Navbar />
 
@@ -157,6 +206,71 @@ const Home = () => (
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Our Candidates */}
+    <section className="py-20 sm:py-24 bg-gradient-to-b from-white via-blue-50/35 to-violet-50/50">
+      <div className="page-container">
+        <div className="text-center mb-14">
+          <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-widest rounded-full px-4 py-1.5 mb-4 border border-blue-200/70">
+            <Users className="w-3.5 h-3.5" />
+            Election Candidates
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-indigo-950 mb-4 tracking-tight">
+            Our Candidates
+          </h2>
+          <p className="text-gray-600 max-w-xl mx-auto text-base sm:text-lg leading-relaxed">
+            Meet the candidates participating in this election.
+          </p>
+        </div>
+
+        {loadingCandidates ? (
+          <LoadingSpinner message="Loading candidates…" />
+        ) : candidatesError ? (
+          <div className="max-w-md mx-auto bg-white rounded-3xl border border-red-100 shadow-sm p-7 text-center">
+            <div className="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <AlertCircle className="w-6 h-6 text-red-500" />
+            </div>
+            <p className="text-sm text-gray-600 mb-4">{candidatesError}</p>
+            <button
+              type="button"
+              onClick={fetchCandidates}
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-sm font-semibold rounded-2xl shadow-sm hover:shadow-md transition-all"
+            >
+              <RefreshCw className="w-4 h-4" />
+              Retry
+            </button>
+          </div>
+        ) : previewCandidates.length === 0 ? (
+          <EmptyState
+            icon={Users}
+            title="No candidates registered yet"
+            description="Candidates will appear here automatically once added by the election administrator."
+          />
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {previewCandidates.map((candidate) => (
+              <CandidateCard
+                key={candidate._id}
+                candidate={candidate}
+                showVoteButton={false}
+                showVoteCount={false}
+                onViewProfile={setSelectedCandidate}
+              />
+            ))}
+          </div>
+        )}
+
+        <div className="mt-12 text-center">
+          <Link
+            to="/candidates"
+            className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-violet-200/70 hover:shadow-xl hover:scale-105 transition-all duration-200 text-sm sm:text-base"
+          >
+            View All Candidates
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>
@@ -259,7 +373,13 @@ const Home = () => (
     </section>
 
     <Footer />
+
+    <CandidateProfileModal
+      candidate={selectedCandidate}
+      onClose={() => setSelectedCandidate(null)}
+    />
   </div>
-);
+  );
+};
 
 export default Home;
